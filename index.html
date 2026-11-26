@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eaf0f5" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='4' fill='%23147cae'/%3E%3Cpath d='M11 10v12m10-12v12' stroke='white' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>Sala técnica MPS</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <a class="brand" href="/" aria-label="Sala técnica, início"
+          ><span class="brand-mark">⌑</span> espaço<span class="brand-light"
+            >/estudo</span
+          ></a
+        ><span class="project"
+          ><span>Sala técnica</span
+          ><button class="program-launch" id="program-launch">
+            Programar bancadas
+          </button></span
+        >
+      </header>
+      <main>
+        <div class="intro">
+          <h1>Um espaço para<br />aprender e criar.</h1>
+          <p>
+            Três cabines ampliadas, cada uma com<br />dois PCs e sua própria
+            bancada Festo.
+          </p>
+        </div>
+        <div
+          id="viewport"
+          aria-label="Modelo 3D interativo com três cabines ampliadas e uma bancada Festo em cada cabine"
+        ></div>
+        <div class="view-controls" aria-label="Ângulos da câmera">
+          <button data-view="perspective" class="active" aria-pressed="true">
+            Perspectiva</button
+          ><button data-view="top" aria-pressed="false">Planta</button
+          ><button data-view="front" aria-pressed="false">Frontal</button
+          ><button data-view="bench" aria-pressed="false">Bancada</button
+          ><button id="walk-launch">Andar na sala</button>
+        </div>
+        <aside class="details">
+          <div class="details-heading">
+            <span class="blue-dot"></span> O ambiente
+          </div>
+          <dl>
+            <div>
+              <dt>Cabines</dt>
+              <dd>3 <small>3,6 × 5,8 m cada</small></dd>
+            </div>
+            <div>
+              <dt>Estações</dt>
+              <dd>6 <small>PCs · 12 monitores</small></dd>
+            </div>
+            <div>
+              <dt>Bancadas Festo</dt>
+              <dd>3 <small>uma por cabine</small></dd>
+            </div>
+            <div>
+              <dt>Interface ESP32</dt>
+              <dd>3 <small>Festo + dois PCs por caixa</small></dd>
+            </div>
+            <div>
+              <dt>Área sugerida</dt>
+              <dd>77,76 <small>m² · 10,8 × 7,2 m</small></dd>
+            </div>
+          </dl>
+          <div class="options">
+            <label
+              ><input id="walls" type="checkbox" checked /> Paredes
+              externas</label
+            ><label><input id="roof" type="checkbox" /> Teto</label
+            ><label
+              ><input id="dimensions" type="checkbox" /> Mostrar medidas</label
+            ><label
+              ><input id="festo" type="checkbox" checked /> Bancadas
+              Festo</label
+            ><label
+              ><input id="esp32" type="checkbox" checked /> Mesas, ESP32 e
+              conexões</label
+            >
+          </div>
+          <p class="note">Dimensões e conexões em representação conceitual.</p>
+        </aside>
+        <div class="legend">
+          <span><i class="office"></i> Cabines de trabalho</span
+          ><span><i class="lab"></i> MPS Distribuição clássica</span>
+        </div>
+        <div class="navigation">
+          <button
+            id="reset"
+            aria-label="Restaurar vista inicial"
+            title="Restaurar vista"
+          >
+            ↺</button
+          ><button id="zoom-in" aria-label="Aproximar" title="Aproximar">
+            +</button
+          ><button id="zoom-out" aria-label="Afastar" title="Afastar">−</button
+          ><button
+            id="capture"
+            aria-label="Salvar imagem da sala"
+            title="Salvar imagem"
+          >
+            ↓
+          </button>
+        </div>
+        <p class="gesture" id="program-hint">
+          Clique em um PC para programar <span>·</span> Arraste para girar
+          <span>·</span> Role para aproximar
+        </p>
+        <div id="loading" role="status">Montando seu espaço…</div>
+      </main>
+      <footer>
+        <span>Mobiliário branco · Cadeiras estofadas · Monitores duplos</span
+        ><span>Modelo interativo em Three.js</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
